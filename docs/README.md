@@ -27,8 +27,8 @@ One file per running container in [`containers/`](containers/), each following t
 | Overseerr | [containers/overseerr.md](containers/overseerr.md) |
 | Tautulli | [containers/tautulli.md](containers/tautulli.md) |
 | Huntarr | [containers/huntarr.md](containers/huntarr.md) |
-| Audiobookshelf | [containers/audiobookshelf.md](containers/audiobookshelf.md) |
-| LazyLibrarian | [containers/lazylibrarian.md](containers/lazylibrarian.md) |
+| Audiobookshelf (removed 2026-10-28) | [containers/audiobookshelf.md](containers/audiobookshelf.md) |
+| LazyLibrarian (removed 2026-10-28) | [containers/lazylibrarian.md](containers/lazylibrarian.md) |
 | Komga | [containers/komga.md](containers/komga.md) |
 | Mylar3 | [containers/mylar3.md](containers/mylar3.md) |
 | Unpackerr | [containers/unpackerr.md](containers/unpackerr.md) |
@@ -46,7 +46,7 @@ One file per running container in [`containers/`](containers/), each following t
 | Uptime Kuma | [containers/uptime-kuma.md](containers/uptime-kuma.md) |
 | Authelia (SSO) | [containers/authelia.md](containers/authelia.md) |
 | Vaultwarden | [containers/vaultwarden.md](containers/vaultwarden.md) |
-| Paperless-ngx | [containers/paperless.md](containers/paperless.md) |
+| Paperless-ngx (removed 2026-10-28) | [containers/paperless.md](containers/paperless.md) |
 | Immich | [containers/immich.md](containers/immich.md) |
 | AdGuard Home | [containers/adguard.md](containers/adguard.md) |
 

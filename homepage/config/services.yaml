@@ -115,19 +115,6 @@
         server: my-docker
         container: huntarr
 
-    - Audiobookshelf:
-        icon: audiobookshelf.png
-        href: https://audiobooks.kodyparton.com
-        description: Audiobooks & podcasts
-        server: my-docker
-        container: audiobookshelf
-        # Staged — generate a token in Audiobookshelf under
-        # Settings → Users → (your user) → API Token, add to homepage/.env:
-        # widget:
-        #   type: audiobookshelf
-        #   url: http://192.168.178.69:30033
-        #   key: "{{HOMEPAGE_VAR_AUDIOBOOKSHELF_API_KEY}}"
-
     - Komga:
         icon: komga.png
         href: https://comics.kodyparton.com
@@ -141,13 +128,6 @@
         #   url: http://192.168.178.69:30045
         #   username: "{{HOMEPAGE_VAR_KOMGA_USERNAME}}"
         #   password: "{{HOMEPAGE_VAR_KOMGA_PASSWORD}}"
-
-    - LazyLibrarian:
-        icon: lazylibrarian.png
-        href: https://books.kodyparton.com
-        description: Ebook management
-        server: my-docker
-        container: lazylibrarian
 
 - Infrastructure:
     - n8n:
@@ -279,19 +259,6 @@
         #   url: http://192.168.178.69:30042
         #   key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
         #   version: 2
-
-    - Paperless:
-        icon: paperless-ngx.png
-        href: https://paperless.kodyparton.com
-        description: Documents & OCR
-        server: my-docker
-        container: paperless
-        # Staged — generate under Django admin → Auth Tokens (or the user
-        # profile page), add to homepage/.env, then uncomment:
-        # widget:
-        #   type: paperlessngx
-        #   url: http://192.168.178.69:30041
-        #   key: "{{HOMEPAGE_VAR_PAPERLESS_API_KEY}}"
 
     - Watchtower:
         icon: watchtower.png

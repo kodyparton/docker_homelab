@@ -39,8 +39,6 @@ flowchart LR
     subgraph Personal
         Trilium
         Vikunja
-        LazyLibrarian
-        Audiobookshelf
         Komga
     end
     subgraph "Second Brain"
@@ -116,8 +114,6 @@ Solid arrows are functional dependencies (data/API calls the app needs to work).
 | Sonarr | 30027 | 8989 | |
 | Sonarr 4K | 30030 | 8989 | |
 | Radarr 4K | 30031 | 7878 | |
-| LazyLibrarian | 30032 | 5299 | fixed 2026-08-17, was misconfigured as 30032:30032 |
-| Audiobookshelf | 30033 | 30033 | |
 | Vikunja | 30037 | 3456 | |
 | Tautulli | 30035 | 8181 | |
 | Huntarr | 30036 | 9705 | |
@@ -127,7 +123,6 @@ Solid arrows are functional dependencies (data/API calls the app needs to work).
 | Uptime Kuma | 30038 | 3001 | LAN only for now |
 | Authelia | 30039 | 9091 | SSO/OIDC provider — **requires `auth.kodyparton.com` via NPM to function**, see `sso.md` |
 | Vaultwarden | 30040 | 80 | Password manager. SSO + local login both enabled (deliberate) |
-| Paperless-ngx | 30041 | 8000 | Documents/OCR. SQLite + internal redis |
 | AdGuard Home | 30043 (UI), 53 (DNS) | 80, 53 | LAN DNS resolver + ad blocking. Works around ISP DNS rebinding filter |
 | Immich | 30042 | 2283 | Photos. Library on NAS (`/Volumes/media/immich`), not boot disk |
 | Komga | 30045 | 25600 | Comics server + web reader + OPDS. `network_mode: bridge` (Docker subnet pools exhausted) |
@@ -155,10 +150,10 @@ All via Nginx Proxy Manager (`nginx-app-1`), certs via Let's Encrypt DNS-01 thro
 | `radarr.kodyparton.com` | `192.168.178.69:30025` | working |
 | `radarr4k.kodyparton.com` | `192.168.178.69:30031` | working |
 | `prowlarr.kodyparton.com` | `192.168.178.69:9696` | working |
-| `books.kodyparton.com` (LazyLibrarian) | `192.168.178.69:30032` | working |
-| `audiobooks.kodyparton.com` (Audiobookshelf) | `192.168.178.69:30033` | working — fixing this surfaced a pre-existing bug: compose mapped host `30033` to container `30033`, but the app actually listens on container port `80` and had never been reachable on `30033` at all. Fixed 2026-08-29 (`30033:80`), unrelated to DNS itself. |
+| `books.kodyparton.com` (LazyLibrarian) | `192.168.178.69:30032` | **service removed 2026-10-28**. NPM proxy host, AdGuard rewrite and Cloudflare record are still in place and now return 502 |
+| `audiobooks.kodyparton.com` (Audiobookshelf) | `192.168.178.69:30033` | **service removed 2026-10-28**. NPM proxy host, AdGuard rewrite and Cloudflare record are still in place and now return 502 |
 | `tautulli.kodyparton.com` | `192.168.178.69:30035` | working |
-| `paperless.kodyparton.com` | `192.168.178.69:30041` | working |
+| `paperless.kodyparton.com` | `192.168.178.69:30041` | **service removed 2026-10-28**. NPM proxy host, AdGuard rewrite and Cloudflare record are still in place and now return 502 |
 | `uptime.kodyparton.com` (Uptime Kuma) | `192.168.178.69:30038` | working |
 | `tasks.kodyparton.com` (Vikunja) | `192.168.178.69:30037` | working |
 | `notes.kodyparton.com` (Trilium) | `192.168.178.69:8080` | working |
@@ -187,7 +182,7 @@ The 17 rows above (`infisical` through `photos`) were added 2026-08-29 — Kody 
 
 ## Host Notes
 
-- Container runtime is **OrbStack**, not Docker Desktop.
+- Container runtime is **OrbStack**, not Docker Desktop. Docker Desktop was uninstalled 2026-10-28 (moved to Trash). Its root-owned leftovers, `com.docker.vmnetd`/`com.docker.socket` LaunchDaemons and the `docker-credential-desktop`/`-ecr-login` links in `/usr/local/bin`, need `sudo` to remove.
 - **Plex is the one exception to "everything is a container"** — it runs as the native macOS app, and is therefore also the last remaining consumer of the old macOS-host smbfs mount (`/Volumes/media`). Both facts are deliberate: containerizing it would lose VideoToolbox hardware transcoding, since OrbStack's Linux VM on Apple Silicon has no GPU passthrough. See `docs/containers/plex.md`.
 - Media/download storage is a UniFi UNAS Pro, mounted as native Linux CIFS volumes (`nas_*`) by Docker itself, with no macOS passthrough hop. This replaced the old host-passthrough bind mounts on 2026-08-29 and eliminated the mount-drop failure modes that workflow 09 was built to self-heal. It introduced a *different* one: a CIFS mount failure happens at container **creation**, so `restart: always` is never consulted and affected containers stay dead until something restarts them — see `known-issues.md` and `scripts/cifs_volume_health_check.sh`.
 - OrbStack's VM memory is capped at **12GB** out of this Mac's 16GB total (`orb config set memory_mib 12288`) — raised from the 8GB default after real OOM-kills in the `ollama` container (see `docs/containers/ollama.md`). Changing this restarts every container on the host (`orb stop && orb start`); all come back automatically via `restart:unless-stopped`.

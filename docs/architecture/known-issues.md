@@ -252,6 +252,7 @@ Options 1 and 2 combine well: local DNS for devices at home, Tailscale IP for ro
 
 | Date | Issue | Fix |
 |---|---|---|
+| 2026-10-28 | Internal disk full again (2.6 GB free, 99%). OrbStack was 113 GB, of which 70 GB were old images no container used. Cause: `update-all.sh` (nightly launchd job `com.kody.docker-nightly-update`) runs `docker compose pull` + `up -d` for every project, and each pull leaves the previous version behind untagged. Watchtower's `WATCHTOWER_CLEANUP=true` only covers updates Watchtower makes itself. | `docker image prune -a -f` freed 69.7 GB (74 GB free after). `update-all.sh` now ends with `docker image prune -f`. AdGuard's 10 GB query log was cleared too (102 GB free after; see `containers/adguard.md`). |
 | 2026-08-17 | Live API keys + 4.5GB of runtime data about to be pushed to a **public** GitHub repo | Added `.gitignore`, moved secrets to gitignored `.env` files with committed `.env.example` templates |
 | 2026-08-17 | n8n compose referenced undefined `${SUBDOMAIN}`/`${DOMAIN_NAME}`/`${GENERIC_TIMEZONE}`, broke `N8N_HOST` | Added `n8n/.env` |
 | 2026-08-17 | n8n's NPM proxy host pointed at a dead host (`10.10.1.5:30065`, pre-migration leftover) | Fixed forward host/port in NPM UI |

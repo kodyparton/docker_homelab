@@ -15,4 +15,10 @@ find "$HOME/Documents/docker" -name "compose.yml" | while read compose_file; do
     fi
 done
 
+# Each pull leaves the previous version behind as an untagged image, and
+# Watchtower's cleanup only covers updates Watchtower made itself. These piled
+# up to ~70 GB and filled the internal disk (2026-10-28).
+echo "--- image prune ---" >> "$LOG_FILE"
+docker image prune -f >> "$LOG_FILE" 2>&1
+
 echo "=== Done ===" >> "$LOG_FILE"

@@ -63,5 +63,6 @@ Not covered by workflow 03 — qBittorrent has no "backup" in the traditional se
 
 ## Change Log
 
+- `2026-10-28` — 4 Sonarr torrents were stuck in `missingFiles` after 8–9 days of seeding, short of IPTorrents' commonly cited 14-day minimum, though their folders exist under `/mnt/downloads/tv/` (likely a NAS mount hiccup). Rechecked and started them; the recheck found incomplete data on 3, so they are re-downloading. Also 3 `stalledDL` torrents (two True Blood eps, Last of Us S01E03 4K) at 0 h seeded. Related to the IPTorrents HnR warning in `prowlarr.md`.
 - `2026-10-11` — **Closed unauthenticated internet access** (localhost-auth bypass off) after verifying every client's password against the hash. Infisical's stale `QBITTORRENT_PASSWORD` was corrected, and Homepage and Mylar3 refreshed from it. Added the `comics` category for Mylar3. Found n8n workflow 14's stale inline password (also in the public repo) and Prowlarr's stale `10.10.0.130` client host.
 - `2026-08-24` — Doc created.

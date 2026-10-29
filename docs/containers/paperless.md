@@ -1,5 +1,7 @@
 # Paperless-ngx
 
+> **REMOVED 2026-10-28.** Unused (0 documents ever). Container and image removed; the service folder (compose + config/data) is archived at `~/Documents/docker-archive/2026-10-28/paperless/`. NAS media volumes untouched.
+
 Document management with OCR — scan or drop in bills, warranties, tax documents, and they become full-text searchable.
 
 ## Quick Facts
@@ -63,5 +65,6 @@ None yet.
 
 ## Change Log
 
+- `2026-10-28` — Removed at Kody's request (0 documents ever). Folder archived to `~/Documents/docker-archive/2026-10-28/`, Homepage tile and Uptime Kuma monitor removed/paused.
 - `2026-08-30` — **Authelia SSO made to work.** Two changes: `PAPERLESS_URL` corrected from the raw IP to `https://paperless.kodyparton.com` (plus `PAPERLESS_ALLOWED_HOSTS`/`PAPERLESS_CSRF_TRUSTED_ORIGINS` to retain IP access), and the matching https callback added to Authelia's `paperless` client. Verified by driving a real authorization request: the registered callback is accepted (`302` into Authelia's login flow), while a deliberately bogus one is rejected (`invalid_request`) — confirming the check is meaningful rather than vacuous. Also confirmed the vault's `PAPERLESS_ADMIN_PASSWORD` authenticates as `kody`.
 - `2026-08-26` — Built with SQLite, throttled workers, OIDC pre-wired.

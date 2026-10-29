@@ -1,5 +1,7 @@
 # LazyLibrarian
 
+> **REMOVED 2026-10-28.** Unused (0 books in the library). Container and image removed; the service folder (compose + config/data) is archived at `~/Documents/docker-archive/2026-10-28/lazylibrarian/`. NAS media volumes untouched.
+
 Ebook (and audiobook metadata) library manager — the *arr-style app for books, using Calibre for conversion via a Docker mod.
 
 ## Quick Facts
@@ -57,5 +59,6 @@ Scheduled backup as a single `.tgz` in `lazylibrarian/config/`, verified by work
 
 ## Change Log
 
+- `2026-10-28` — Removed at Kody's request (0 books in the library). Folder archived to `~/Documents/docker-archive/2026-10-28/`, Homepage tile and Uptime Kuma monitor removed/paused.
 - `2026-08-24` — Doc created.
 - `2026-08-17` — Fixed port mapping (30032→5299) and restarted a stopped container.

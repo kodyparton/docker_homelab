@@ -63,6 +63,7 @@ None yet.
 
 ## Change Log
 
+- `2026-10-28` — Found `work/data/querylog.json` at **10 GB** with the 7-day retention. ~98% of recent queries are `united.com` from one LAN device, ~2/sec (1.57M since 2026-10-22). The source shows as `192.168.242.1` because OrbStack NAT hides client IPs, so the device isn't identified yet. Not the Mac itself (it resolves via Ziggo DNS). Fixed via the API (no restart): query log cleared, `united.com` added to the query-log ignore list, retention 7 d → 3 d. The device still sends the queries; find it on the LAN.
 - `2026-10-11` — Added rewrite `comics.kodyparton.com` → `192.168.178.69` (YACReader) through the API with no restart, using `do_dns_api()` from `scripts/add_device_proxy_hosts.py` (credential from Infisical). Verified with `dig @192.168.178.69`.
 - `2026-08-30` — Added rewrites for `nas.kodyparton.com` (UniFi UNAS Pro) and `ziggo.kodyparton.com` (Ziggo modem), both → `192.168.178.69`, via `scripts/add_device_proxy_hosts.py`, which reads `ADGUARD_ADMIN_PASSWORD` from Infisical. 24 rewrites total.
 - `2026-08-27` — Built to work around ISP/router DNS rebinding protection. Rewrites for the 5 `*.kodyparton.com` hosts, DoT upstreams, 2 blocklists.

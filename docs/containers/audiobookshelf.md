@@ -1,5 +1,7 @@
 # Audiobookshelf
 
+> **REMOVED 2026-10-28.** Unused (0 listening sessions ever). Container and image removed; the service folder (compose + config/data) is archived at `~/Documents/docker-archive/2026-10-28/audiobookshelf/`. NAS media volumes untouched.
+
 Audiobook and podcast server with its own web player and mobile app support.
 
 ## Quick Facts
@@ -55,6 +57,7 @@ Automatic backups were **disabled by default** (`backupSchedule: false` in its s
 
 ## Change Log
 
+- `2026-10-28` — Removed at Kody's request (0 listening sessions ever). Folder archived to `~/Documents/docker-archive/2026-10-28/`, Homepage tile and Uptime Kuma monitor removed/paused.
 - `2026-09-27` — Doc corrected against the live container: port mapping is `30033:80` (not `30033:30033`), `TZ=Europe/Amsterdam` (not `America/Chicago`), library is the `nas_audiobooks` CIFS volume (not a `/Volumes/media/audiobooks` bind), and it *is* proxied as `audiobooks.kodyparton.com`. Verified running: server 2.36.1, `isInit: true`, HTTP 200 locally and through NPM, library readable.
 - `2026-08-24` — Doc created.
 - `2026-08-17` — Backups were silently disabled since setup; enabled a daily schedule.

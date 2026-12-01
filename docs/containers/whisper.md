@@ -27,7 +27,7 @@ Speech-to-text service — transcribes Discord voice messages so they flow into 
 ## Dependencies
 
 - **Depends on:** nothing.
-- **Depended on by:** `brain-bot` — any Discord message with an audio attachment gets downloaded and POSTed here for transcription before being forwarded to n8n as if it were typed text.
+- **Depended on by:** `brain-bot` — any Discord message with an audio attachment gets downloaded and POSTed here for transcription before being forwarded to n8n as if it were typed text. **Optionally Bazarr** (`configure_bazarr.py --whisper`), to generate subtitles no provider has; deliberately off, see `bazarr.md`.
 
 ## Credentials & Secrets
 

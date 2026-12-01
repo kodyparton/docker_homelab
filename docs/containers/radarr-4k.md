@@ -28,7 +28,7 @@ Second Radarr instance dedicated to 4K movie releases, kept separate from the st
 ## Dependencies
 
 - **Depends on:** Prowlarr, qBittorrent.
-- **Depended on by:** Overseerr (4K requests), Unpackerr, Homepage, several n8n workflows.
+- **Depended on by:** Overseerr (4K requests), Unpackerr, Bazarr 4K (subtitles, see `bazarr-4k.md`), Homepage, several n8n workflows.
 
 ## Credentials & Secrets
 

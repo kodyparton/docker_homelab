@@ -22,6 +22,8 @@ One file per running container in [`containers/`](containers/), each following t
 | Sonarr 4K | [containers/sonarr-4k.md](containers/sonarr-4k.md) |
 | Radarr | [containers/radarr.md](containers/radarr.md) |
 | Radarr 4K | [containers/radarr-4k.md](containers/radarr-4k.md) |
+| Bazarr (subtitles) | [containers/bazarr.md](containers/bazarr.md) |
+| Bazarr 4K | [containers/bazarr-4k.md](containers/bazarr-4k.md) |
 | Prowlarr | [containers/prowlarr.md](containers/prowlarr.md) |
 | qBittorrent | [containers/qbittorrent.md](containers/qbittorrent.md) |
 | Overseerr | [containers/overseerr.md](containers/overseerr.md) |
@@ -48,7 +50,7 @@ One file per running container in [`containers/`](containers/), each following t
 | Vaultwarden | [containers/vaultwarden.md](containers/vaultwarden.md) |
 | Paperless-ngx (removed 2026-10-28) | [containers/paperless.md](containers/paperless.md) |
 | Immich | [containers/immich.md](containers/immich.md) |
-| AdGuard Home | [containers/adguard.md](containers/adguard.md) |
+| AdGuard Home (switched off 2026-12-01) | [containers/adguard.md](containers/adguard.md) |
 
 **Removed services** (docs kept for their lessons): [YACReader](containers/yacreader.md), replaced by Komga on 2026-10-11.
 

@@ -34,7 +34,7 @@ The corollary: the containerization option only reopens if Plex moves to hardwar
 ## Dependencies
 
 - **Depends on:** the `/Volumes/media` SMB mount from the UNAS Pro (`192.168.178.38`). Everything else in the stack now reaches that NAS via native CIFS instead; Plex is the sole remaining passthrough consumer.
-- **Depended on by:** **Tautulli** (play-history stats), **Overseerr/Seerr** (availability checks), and the *arr chain indirectly — Sonarr/Radarr import files that Plex then picks up.
+- **Depended on by:** **Tautulli** (play-history stats), **Overseerr/Seerr** (availability checks), and the *arr chain indirectly — Sonarr/Radarr import files that Plex then picks up. **Bazarr / Bazarr 4K** save subtitles next to the media and refresh the item in Plex through its API (`PLEX_TOKEN`), see `bazarr.md`.
 
 ## Credentials & Secrets
 

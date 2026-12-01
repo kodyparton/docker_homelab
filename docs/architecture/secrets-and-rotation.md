@@ -51,3 +51,10 @@ So rather than promise blanket automated rotation, here's an honest breakdown of
 - **Corrected:** `QBITTORRENT_PASSWORD` didn't match qBittorrent. It was replaced with the value Sonarr held, after checking that value against qBittorrent's PBKDF2 hash. Infisical keeps the previous version.
 - **New helper:** `scripts/env_from_infisical.py <service> ENV_VAR=SECRET …` copies Infisical values into a service's `.env` (mode 600). It never prints values, and writes nothing if any secret is missing.
 - **Leak found:** n8n workflow 14's inline qBittorrent password (stale) is in the public repo; see `known-issues.md`.
+
+## 2026-12-01 changes (Bazarr)
+
+- **Written by `scripts/configure_bazarr.py` on its first run:** `BAZARR_API_KEY`, `BAZARR_4K_API_KEY` (copied from each instance's `config/config/config.yaml`; Homepage uses them), `BAZARR_USERNAME` (`kody`) and `BAZARR_PASSWORD` (generated; the web login for both instances).
+- **Read:** the existing `SONARR_API_KEY`, `SONARR_4K_API_KEY`, `RADARR_API_KEY`, `RADARR_4K_API_KEY`, `PLEX_TOKEN`.
+- **Optional, for Kody to add (free accounts) to switch on more subtitle providers:** `OPENSUBTITLES_USERNAME` + `OPENSUBTITLES_PASSWORD`, `SUBDL_API_KEY`, `SUBSOURCE_API_KEY`. Re-run the script after adding them.
+- **Rotation:** Bazarr's API key can be regenerated in its UI (Settings → General → Security); re-run the script afterwards to copy the new one to Infisical, then refresh `homepage/.env`. If a Sonarr/Radarr key is ever rotated (see the table above), re-run the script too, or Bazarr loses its connection.

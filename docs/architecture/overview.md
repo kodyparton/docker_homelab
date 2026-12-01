@@ -16,6 +16,10 @@ flowchart LR
         RadarrHD["Radarr 4K"]
         Mylar3
     end
+    subgraph Subtitles
+        Bazarr
+        BazarrHD["Bazarr 4K"]
+    end
     subgraph Download
         qBittorrent
         Unpackerr
@@ -73,6 +77,12 @@ flowchart LR
     Overseerr --> Sonarr
     Overseerr --> Radarr
     Plex --> Tautulli
+    Bazarr --> Sonarr
+    Bazarr --> Radarr
+    BazarrHD --> SonarrHD
+    BazarrHD --> RadarrHD
+    Bazarr -.-> Plex
+    BazarrHD -.-> Plex
     NPM --> n8n
     NPM --> Overseerr
     NPM -.-> qBittorrent
@@ -123,10 +133,12 @@ Solid arrows are functional dependencies (data/API calls the app needs to work).
 | Uptime Kuma | 30038 | 3001 | LAN only for now |
 | Authelia | 30039 | 9091 | SSO/OIDC provider — **requires `auth.kodyparton.com` via NPM to function**, see `sso.md` |
 | Vaultwarden | 30040 | 80 | Password manager. SSO + local login both enabled (deliberate) |
-| AdGuard Home | 30043 (UI), 53 (DNS) | 80, 53 | LAN DNS resolver + ad blocking. Works around ISP DNS rebinding filter |
+| AdGuard Home | 30043 (UI), 53 (DNS) | 80, 53 | LAN DNS resolver + ad blocking. Works around ISP DNS rebinding filter. **Switched off 2026-12-01** (`adguard/DISABLED`), so the internal `*.kodyparton.com` names below don't resolve on the LAN until it's back |
 | Immich | 30042 | 2283 | Photos. Library on NAS (`/Volumes/media/immich`), not boot disk |
 | Komga | 30045 | 25600 | Comics server + web reader + OPDS. `network_mode: bridge` (Docker subnet pools exhausted) |
 | Mylar3 | 30046 | 8090 | Comics automation (the Sonarr of comics). `network_mode: bridge`. No hostname until its login is set |
+| Bazarr | 30047 | 6767 | Subtitles for Sonarr + Radarr. `network_mode: bridge`. Form login set; no hostname while AdGuard is off |
+| Bazarr 4K | 30048 | 6767 | Subtitles for Sonarr 4K + Radarr 4K. Same as above |
 
 `brain-bot` has no listening port — outbound only (Discord Gateway + calls to n8n).
 

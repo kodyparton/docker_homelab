@@ -28,7 +28,7 @@ Second Sonarr instance dedicated to 4K TV releases, kept separate from the stand
 ## Dependencies
 
 - **Depends on:** Prowlarr, qBittorrent.
-- **Depended on by:** Overseerr (4K requests), Unpackerr, Homepage, several n8n workflows.
+- **Depended on by:** Overseerr (4K requests), Unpackerr, Bazarr 4K (subtitles, see `bazarr-4k.md`), Homepage, several n8n workflows.
 
 ## Credentials & Secrets
 

@@ -28,7 +28,7 @@ TV show library manager — monitors for new episodes, searches indexers (via Pr
 ## Dependencies
 
 - **Depends on:** Prowlarr (indexers, synced automatically), qBittorrent (download client).
-- **Depended on by:** Overseerr (creates requests here), Unpackerr (extracts archives it can't handle natively), Homepage (status widget), several n8n workflows.
+- **Depended on by:** Overseerr (creates requests here), Unpackerr (extracts archives it can't handle natively), Bazarr (subtitles, see `bazarr.md`), Homepage (status widget), several n8n workflows.
 
 ## Credentials & Secrets
 

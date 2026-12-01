@@ -1,0 +1,27 @@
+services:
+########## BAZARR-4K CONFIGURATION (subtitles for Sonarr 4K + Radarr 4K) ##########
+  bazarr-4k:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr-4k
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Amsterdam
+    volumes:
+      - /Users/kp-srv-01/Documents/docker/bazarr-4k/config:/config
+      # Same volumes at the same container paths as Radarr 4K (/mnt/movies-4k)
+      # and Sonarr 4K (/mnt/tv-4k), so no path mapping is needed.
+      - nas_movies_4k:/mnt/movies-4k
+      - nas_tv_4k:/mnt/tv-4k
+    ports:
+      - 30048:6767
+    # Docker's default address pools are nearly used up (see
+    # docs/architecture/known-issues.md).
+    network_mode: bridge
+    restart: unless-stopped
+
+volumes:
+  nas_movies_4k:
+    external: true
+  nas_tv_4k:
+    external: true

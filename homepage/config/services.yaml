@@ -44,6 +44,30 @@
           url: http://192.168.178.69:30031
           key: "{{HOMEPAGE_VAR_RADARR_4K_API_KEY}}"
 
+    - Bazarr:
+        icon: bazarr.png
+        # IP, not a hostname: AdGuard (which answers the internal names) is
+        # switched off, see docs/containers/adguard.md.
+        href: http://192.168.178.69:30047
+        description: Subtitles (TV + movies)
+        server: my-docker
+        container: bazarr
+        widget:
+          type: bazarr
+          url: http://192.168.178.69:30047
+          key: "{{HOMEPAGE_VAR_BAZARR_API_KEY}}"
+
+    - Bazarr 4K:
+        icon: bazarr.png
+        href: http://192.168.178.69:30048
+        description: Subtitles (4K)
+        server: my-docker
+        container: bazarr-4k
+        widget:
+          type: bazarr
+          url: http://192.168.178.69:30048
+          key: "{{HOMEPAGE_VAR_BAZARR_4K_API_KEY}}"
+
     - Mylar3:
         icon: mylar.png
         # Hostname (mylar.kodyparton.com) waits until Mylar has a login set.

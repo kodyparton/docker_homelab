@@ -27,6 +27,10 @@ const SERVICES = [
   ["sonarr4k.kodyparton.com",   "Sonarr 4K"],
   ["radarr.kodyparton.com",     "Radarr"],
   ["radarr4k.kodyparton.com",   "Radarr 4K"],
+  // No hostname (AdGuard is off, see docs/containers/adguard.md), so these
+  // two are monitored on the host IP directly. A full URL is used as-is.
+  ["http://192.168.178.69:30047", "Bazarr"],
+  ["http://192.168.178.69:30048", "Bazarr 4K"],
   ["prowlarr.kodyparton.com",   "Prowlarr"],
   ["request.kodyparton.com",    "Seerr"],
   ["tautulli.kodyparton.com",   "Tautulli"],
@@ -53,11 +57,14 @@ const SERVICES = [
   ["ziggo.kodyparton.com",      "Ziggo Modem"],
 ];
 
+// A bare hostname is served by NPM over https; a full URL is used as-is.
+const urlFor = (hostname) => (hostname.includes("://") ? hostname : `https://${hostname}`);
+
 function monitorFor(hostname, name) {
   return {
     type: "http",
     name,
-    url: `https://${hostname}`,
+    url: urlFor(hostname),
     method: "GET",
     interval: 60,
     retryInterval: 60,
@@ -141,7 +148,7 @@ const waitFor = (pred, ms, what) =>
       if (DRY_RUN) { created.push({ name, id: null }); continue; }
       const res = await call("add", monitorFor(hostname, name));
       created.push({ name, id: res.monitorID });
-      console.log(`  + ${name.padEnd(16)} https://${hostname}`);
+      console.log(`  + ${name.padEnd(16)} ${urlFor(hostname)}`);
     }
 
     console.log(

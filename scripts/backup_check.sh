@@ -13,6 +13,9 @@ CHECKS=(
   "sonarr-4k|$REPO_ROOT/sonarr-4k/config/Backups/scheduled/*.zip|zip|9"
   "radarr-4k|$REPO_ROOT/radarr-4k/config/Backups/scheduled/*.zip|zip|9"
   "prowlarr|$REPO_ROOT/prowlarr/config/Backups/scheduled/*.zip|zip|9"
+  # Bazarr's own weekly backup (Sunday 03:00 by default, kept 31 days).
+  "bazarr|$REPO_ROOT/bazarr/config/backup/bazarr_backup_v*.zip|zip|9"
+  "bazarr-4k|$REPO_ROOT/bazarr-4k/config/backup/bazarr_backup_v*.zip|zip|9"
   "tautulli|$REPO_ROOT/tautulli/config/backups/tautulli.backup-*.zip|zip|2"
   "huntarr|$REPO_ROOT/huntarr/config/backups/scheduled_backup_*|dir|5"
   "lazylibrarian|$REPO_ROOT/lazylibrarian/config/*.tgz|tgz|14"

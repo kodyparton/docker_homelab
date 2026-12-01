@@ -1,0 +1,30 @@
+services:
+########## BAZARR CONFIGURATION (subtitles for Sonarr + Radarr) ##########
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Amsterdam
+    volumes:
+      - /Users/kp-srv-01/Documents/docker/bazarr/config:/config
+      # Same volumes at the same container paths as Radarr (/mnt/movies) and
+      # Sonarr (/mnt/tv), so the paths those apps report match here and no
+      # path mapping is needed. Read-write: subtitles are saved next to the
+      # video, where Plex picks them up.
+      - nas_movies:/mnt/movies
+      - nas_tv:/mnt/tv
+    ports:
+      - 30047:6767
+    # Docker's default address pools are nearly used up (see
+    # docs/architecture/known-issues.md). Reaches Sonarr, Radarr and Plex by
+    # the host IP, like Mylar3.
+    network_mode: bridge
+    restart: unless-stopped
+
+volumes:
+  nas_movies:
+    external: true
+  nas_tv:
+    external: true

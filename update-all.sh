@@ -8,6 +8,12 @@ find "$HOME/Documents/docker" -name "compose.yml" | while read compose_file; do
     dir=$(dirname "$compose_file")
     project=$(basename "$dir")
     echo "--- $project ---" >> "$LOG_FILE"
+    # A DISABLED file marks a service that is switched off on purpose
+    # (e.g. adguard/DISABLED). Don't bring it back up.
+    if [ -f "$dir/DISABLED" ]; then
+        echo "$project: SKIPPED (DISABLED file present)" >> "$LOG_FILE"
+        continue
+    fi
     if cd "$dir" && docker compose pull >> "$LOG_FILE" 2>&1 && docker compose up -d >> "$LOG_FILE" 2>&1; then
         echo "$project: OK" >> "$LOG_FILE"
     else

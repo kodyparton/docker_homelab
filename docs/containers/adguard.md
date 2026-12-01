@@ -1,5 +1,7 @@
 # AdGuard Home
 
+> **Switched off 2026-12-01** at Kody's request ("it's messing up my network"). `adguard/DISABLED` keeps the nightly `update-all.sh` from starting it again and keeps `drift_check.sh` from reporting it. Config and rewrites are kept. While it's off, internal names like `sonarr.kodyparton.com` don't resolve on the LAN: use `http://192.168.178.69:<port>`. To turn it back on, delete `adguard/DISABLED` and run `docker compose -f adguard/compose.yml up -d`.
+
 Network-wide DNS resolver with ad/tracker blocking. **Free and open source (GPL-3.0) — no paid tier, no limits.** (Distinct from AdGuard's paid *AdGuard DNS* cloud service and browser products, which this is not.)
 
 Deployed 2026-08-27 to solve a specific problem, with ad blocking as a genuine bonus: the ISP/router path silently drops DNS answers containing private IPs (see `known-issues.md`), which made `home.kodyparton.com` and `auth.kodyparton.com` unreachable by name. A resolver on the LAN answers those itself, so the response never crosses the filtering boundary.
@@ -63,6 +65,7 @@ None yet.
 
 ## Change Log
 
+- `2026-12-01` — **Switched off** at Kody's request ("it's messing up my network"); the cause wasn't diagnosed first. Added `adguard/DISABLED`, which `update-all.sh` and `scripts/drift_check.sh` now honour, so the nightly update doesn't restart it. Any device set to use `192.168.178.69` as its only DNS server loses name resolution while this is off and must go back to automatic DNS. The Mac Mini's Wi‑Fi list (`1.1.1.1 192.168.178.69`) keeps working because 1.1.1.1 comes first.
 - `2026-10-28` — Found `work/data/querylog.json` at **10 GB** with the 7-day retention. ~98% of recent queries are `united.com` from one LAN device, ~2/sec (1.57M since 2026-10-22). The source shows as `192.168.242.1` because OrbStack NAT hides client IPs, so the device isn't identified yet. Not the Mac itself (it resolves via Ziggo DNS). Fixed via the API (no restart): query log cleared, `united.com` added to the query-log ignore list, retention 7 d → 3 d. The device still sends the queries; find it on the LAN.
 - `2026-10-11` — Added rewrite `comics.kodyparton.com` → `192.168.178.69` (YACReader) through the API with no restart, using `do_dns_api()` from `scripts/add_device_proxy_hosts.py` (credential from Infisical). Verified with `dig @192.168.178.69`.
 - `2026-08-30` — Added rewrites for `nas.kodyparton.com` (UniFi UNAS Pro) and `ziggo.kodyparton.com` (Ziggo modem), both → `192.168.178.69`, via `scripts/add_device_proxy_hosts.py`, which reads `ADGUARD_ADMIN_PASSWORD` from Infisical. 24 rewrites total.

@@ -1,0 +1,13 @@
+AdGuard Home is switched off (2026-12-01, Kody: "it's messing up my network").
+
+While this file exists:
+  - update-all.sh (nightly launchd job) skips this folder, so it won't
+    start the container again.
+  - scripts/drift_check.sh (n8n workflow 02) doesn't report it as drift.
+
+Stop it:        docker compose -f adguard/compose.yml stop
+Turn it back on: delete this file, then
+                 docker compose -f adguard/compose.yml up -d
+
+Config and rewrites are kept in adguard/conf and adguard/work.
+See docs/containers/adguard.md.

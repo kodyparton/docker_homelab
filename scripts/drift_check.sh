@@ -13,6 +13,8 @@ echo -n "["
 
 while IFS= read -r compose_file; do
   dir="$(dirname "$compose_file")"
+  # Switched off on purpose (see e.g. adguard/DISABLED): not drift.
+  [ -f "$dir/DISABLED" ] && continue
   cfg_json="$(cd "$dir" && docker compose -f "$(basename "$compose_file")" config --format json 2>/dev/null)"
   [ -z "$cfg_json" ] && continue
 

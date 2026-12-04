@@ -3,6 +3,10 @@ services:
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
+    # Switched off until Kody says otherwise (see ollama/DISABLED). With this
+    # profile, a plain `docker compose up -d` starts nothing; it only starts
+    # with `--profile disabled`. Remove these two lines to turn it back on.
+    profiles: ["disabled"]
     volumes:
       # Model store moved to the external SSD 2026-08-27 - models are ~4.6GB
       # and re-downloadable, so this is low-risk. If /Volumes/FastSSD is not

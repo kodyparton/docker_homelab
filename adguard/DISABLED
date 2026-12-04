@@ -1,13 +1,21 @@
-AdGuard Home is switched off (2026-12-01, Kody: "it's messing up my network").
+AdGuard Home is switched off until Kody says otherwise (2026-12-01, Kody:
+"it's messing up my network"; made stricter 2026-12-04).
 
-While this file exists:
-  - update-all.sh (nightly launchd job) skips this folder, so it won't
-    start the container again.
-  - scripts/drift_check.sh (n8n workflow 02) doesn't report it as drift.
+What keeps it off:
+  - The container is stopped, with its restart policy set to "no"
+    (docker update --restart=no adguard), so an OrbStack or Mac restart
+    doesn't bring it back.
+  - compose.yml gives the service `profiles: ["disabled"]`, so a plain
+    `docker compose up -d` starts nothing.
+  - This file: update-all.sh (nightly launchd job, 02:00) skips the folder,
+    and scripts/drift_check.sh (n8n workflow 02) doesn't report it.
+  - Nothing else starts it: the 4-hourly container-automation cron job and
+    Watchtower only touch containers that are already running.
 
-Stop it:        docker compose -f adguard/compose.yml stop
-Turn it back on: delete this file, then
-                 docker compose -f adguard/compose.yml up -d
+Turn it back on (only when Kody asks):
+  1. delete this file
+  2. remove the `profiles:` lines from adguard/compose.yml
+  3. docker compose -f adguard/compose.yml up -d
 
 Config and rewrites are kept in adguard/conf and adguard/work.
 See docs/containers/adguard.md.

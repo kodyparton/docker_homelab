@@ -1,0 +1,24 @@
+Ollama is switched off until Kody says otherwise (2026-12-04, Kody's request).
+
+What keeps it off:
+  - The container is stopped, with its restart policy set to "no"
+    (docker update --restart=no ollama), so an OrbStack or Mac restart
+    doesn't bring it back.
+  - compose.yml gives the service `profiles: ["disabled"]`, so a plain
+    `docker compose up -d` starts nothing.
+  - This file: update-all.sh (nightly launchd job, 02:00) skips the folder,
+    and scripts/drift_check.sh (n8n workflow 02) doesn't report it.
+  - Nothing else starts it: the 4-hourly container-automation cron job and
+    Watchtower only touch containers that are already running.
+
+While it's off, the second brain can't generate chat replies or embeddings
+(n8n workflows that call http://192.168.178.69:11434 fail), and workflows
+17 and 27 report Ollama as down. Models are kept in
+/Volumes/FastSSD/ollama/config.
+
+Turn it back on (only when Kody asks):
+  1. delete this file
+  2. remove the `profiles:` lines from ollama/compose.yml
+  3. docker compose -f ollama/compose.yml up -d
+
+See docs/containers/ollama.md.

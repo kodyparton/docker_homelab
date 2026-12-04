@@ -127,7 +127,7 @@ Solid arrows are functional dependencies (data/API calls the app needs to work).
 | Vikunja | 30037 | 3456 | |
 | Tautulli | 30035 | 8181 | |
 | Huntarr | 30036 | 9705 | |
-| Ollama | 11434 | 11434 | LAN only, no auth — do not expose publicly |
+| Ollama | 11434 | 11434 | LAN only, no auth — do not expose publicly. **Switched off 2026-12-04** (`ollama/DISABLED`) |
 | Qdrant | 6333 | 6333 | LAN only, no auth — do not expose publicly |
 | Infisical | 30034 | 8080 | LAN only, real auth (unlike Ollama/Qdrant) but holds secrets — conservative default |
 | Uptime Kuma | 30038 | 3001 | LAN only for now |

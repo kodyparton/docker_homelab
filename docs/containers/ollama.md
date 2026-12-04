@@ -1,5 +1,7 @@
 # Ollama
 
+> **Switched off 2026-12-04, until Kody says otherwise.** Stopped with restart policy `no`, `profiles: ["disabled"]` in `ollama/compose.yml` (a plain `docker compose up -d` starts nothing), and `ollama/DISABLED` (the nightly `update-all.sh` and `drift_check.sh` skip it). While it's off the second brain can't generate replies or embeddings, and workflows 17/27 report it down. To turn it back on: delete `ollama/DISABLED`, remove the `profiles:` lines, `docker compose -f ollama/compose.yml up -d`.
+
 Local LLM runtime — powers the second brain's chat generation and text embeddings, entirely on-box (no external API, no per-request cost).
 
 ## Quick Facts
@@ -68,5 +70,6 @@ This container's reliability depends on OrbStack's VM having enough memory, whic
 
 ## Change Log
 
+- `2026-12-04` — **Switched off** at Kody's request, to stay off until he says otherwise. `docker stop ollama` + `docker update --restart=no ollama` on the Mac; `profiles: ["disabled"]` and `ollama/DISABLED` in the repo. Checked what else could start it: the 4-hourly `~/Documents/Code/container-automation/update-containers.sh` cron job and Watchtower only touch running containers; workflow 09 only restarts containers flagged by `mount_health_check.sh`; the CIFS healer only acts on CIFS mount errors. Models kept on `/Volumes/FastSSD/ollama/config`.
 - `2026-08-24` — Deployed with `qwen2.5:7b-instruct` and `nomic-embed-text`.
 - `2026-08-25` — Set `OLLAMA_KEEP_ALIVE=60m` and increased calling workflows' timeouts after root-causing a real failure to CPU-only inference speed. Separately, root-caused and fixed real OOM-kills by increasing OrbStack's VM memory from 8GB to 12GB.

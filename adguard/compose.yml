@@ -2,6 +2,10 @@ services:
   adguard:
     image: adguard/adguardhome:latest
     container_name: adguard
+    # Switched off until Kody says otherwise (see adguard/DISABLED). With this
+    # profile, a plain `docker compose up -d` starts nothing; it only starts
+    # with `--profile disabled`. Remove these two lines to turn it back on.
+    profiles: ["disabled"]
     restart: unless-stopped
     ports:
       # DNS - the whole point. Both UDP and TCP.
